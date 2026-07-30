@@ -2,6 +2,7 @@
   "name": "vidya-institutions-training-website",
   "version": "1.0.0",
   "private": true,
+
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,6 +11,11 @@
     "seed": "tsx prisma/seed.ts",
     "check": "tsc --noEmit"
   },
+
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+
   "dependencies": {
     "@prisma/client": "^5.18.0",
     "bcryptjs": "^2.4.3",
