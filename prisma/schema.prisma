@@ -8,14 +8,15 @@ datasource db {
 }
 
 model User {
-  id             String   @id @default(cuid())
-  name           String
-  email          String   @unique
-  passwordHash   String
-  role           Role
-  createdAt      DateTime @default(now())
-  studentProfile Student?
-  trainerProfile Trainer?
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role
+  createdAt    DateTime @default(now())
+  student      Student?
+  trainer      Trainer?
+  roles        UserRole[]
 }
 
 model Student {
@@ -263,4 +264,54 @@ enum EnquiryStatus {
   CONTACTED
   CONVERTED
   CLOSED
+}
+
+model RoleEntity {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+
+  users       UserRole[]
+  permissions RolePermission[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Permission {
+  id          String   @id @default(cuid())
+  module      String
+  action      String
+  name        String   @unique
+  description String?
+
+  roles       RolePermission[]
+
+  createdAt   DateTime @default(now())
+}
+
+model UserRole {
+  id         String @id @default(cuid())
+
+  userId     String
+  roleId     String
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role       RoleEntity @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  assignedAt DateTime @default(now())
+
+  @@unique([userId, roleId])
+}
+
+model RolePermission {
+  id           String @id @default(cuid())
+
+  roleId       String
+  permissionId String
+
+  role         RoleEntity @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
 }
