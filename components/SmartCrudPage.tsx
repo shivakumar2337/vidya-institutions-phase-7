@@ -26,6 +26,21 @@ export default function SmartCrudPage({
   const [opts, setOpts] = useState<any>({});
   const [msg, setMsg] = useState("");
   const [saving, setSaving] = useState(false);
+  const [search, setSearch] = useState("");
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [formData, setFormData] = useState<Record<string, any>>({});  
+
+  function editRow(row: any) {
+  setEditingId(row.id);
+
+  const values: Record<string, any> = {};
+
+  fields.forEach((field) => {
+    values[field.name] = row[field.name] ?? "";
+  });
+
+  setFormData(values);
+}
 
   async function load() {
     try {
@@ -69,13 +84,18 @@ export default function SmartCrudPage({
     setMsg("");
 
     try {
-      const r = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(body),
-      });
+      const r = await fetch(
+  editingId ? `${endpoint}/${editingId}` : endpoint,
+  {
+    method: editingId ? "PUT" : "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(
+      editingId ? formData : body
+    ),
+  }
+);
 
       const d = await r.json();
 
@@ -97,15 +117,26 @@ export default function SmartCrudPage({
     }
   }
 
+  const filteredRows = rows.filter((row) =>
+  JSON.stringify(row).toLowerCase().includes(search.toLowerCase())
+);
+
   return (
     <div className="admin-content">
       <div className="page-head">
-        <div>
-          <div className="eyebrow">SMART MANAGEMENT</div>
-          <h1>{title}</h1>
-          <p>Use readable selections instead of database IDs.</p>
-        </div>
-      </div>
+  <div>
+    <div className="eyebrow">SMART MANAGEMENT</div>
+    <h1>{title}</h1>
+    <p>Use readable selections instead of database IDs.</p>
+
+    <input
+      className="search-box"
+      placeholder={`Search ${title}...`}
+      value={search}
+      onChange={(e) => setSearch(e.target.value)}
+    />
+  </div>
+</div>
 
       <div className="split-admin">
         <form className="admin-card form-grid" onSubmit={save}>
@@ -116,7 +147,17 @@ export default function SmartCrudPage({
               {f.label}
 
               {f.source || f.options ? (
-                <select name={f.name} required={f.required}>
+                <select
+  name={f.name}
+  required={f.required}
+  value={formData[f.name] ?? ""}
+  onChange={(e) =>
+    setFormData((prev) => ({
+      ...prev,
+      [f.name]: e.target.value,
+    }))
+  }
+>
                   <option value="">Select</option>
 
                   {(f.source ? opts[f.source] || [] : f.options || []).map(
@@ -128,11 +169,18 @@ export default function SmartCrudPage({
                   )}
                 </select>
               ) : (
-                <input
-                  name={f.name}
-                  type={f.type || "text"}
-                  required={f.required}
-                />
+<input
+  name={f.name}
+  type={f.type || "text"}
+  required={f.required}
+  value={formData[f.name] ?? ""}
+  onChange={(e) =>
+    setFormData((prev) => ({
+      ...prev,
+      [f.name]: e.target.value,
+    }))
+  }
+/>
               )}
             </label>
           ))}
@@ -151,33 +199,43 @@ export default function SmartCrudPage({
         <div className="table-wrap">
           <table>
             <thead>
-              <tr>
-                {columns.map((c) => (
-                  <th key={c.key}>{c.label}</th>
-                ))}
-              </tr>
-            </thead>
+  <tr>
+    {columns.map((c) => (
+      <th key={c.key}>{c.label}</th>
+    ))}
 
-            <tbody>
-              {rows.length > 0 ? (
-                rows.map((r, i) => (
-                  <tr key={r.id || i}>
-                    {columns.map((c) => (
-                      <td key={c.key}>{String(val(r, c.key))}</td>
-                    ))}
-                  </tr>
-                ))
-              ) : (
-                <tr>
-                  <td
-                    colSpan={columns.length}
-                    style={{ textAlign: "center", padding: "20px" }}
-                  >
-                    No records found.
-                  </td>
-                </tr>
-              )}
-            </tbody>
+    <th>Actions</th>
+  </tr>
+</thead>
+<tbody>
+  {filteredRows.length > 0 ? (
+    filteredRows.map((r, i) => (
+      <tr key={r.id || i}>
+        {columns.map((c) => (
+          <td key={c.key}>{String(val(r, c.key))}</td>
+        ))}
+
+        <td>
+          <button
+            className="btn btn-secondary"
+            onClick={() => editRow(r)}
+          >
+            Edit
+          </button>
+        </td>
+      </tr>
+    ))
+  ) : (
+    <tr>
+      <td
+        colSpan={columns.length + 1}
+        style={{ textAlign: "center", padding: "20px" }}
+      >
+        No records found.
+      </td>
+    </tr>
+  )}
+</tbody>
           </table>
         </div>
       </div>
