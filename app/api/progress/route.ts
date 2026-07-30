@@ -1,0 +1,4 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+export async function GET(){return NextResponse.json(await prisma.progress.findMany({include:{enrollment:{include:{student:{include:{user:true}},batch:{include:{course:true}}}}},orderBy:{updatedAt:"desc"}}))}
+export async function POST(req:Request){try{const d=await req.json();const pct=Math.max(0,Math.min(100,Number(d.completionPercent)));return NextResponse.json(await prisma.progress.upsert({where:{enrollmentId:d.enrollmentId},update:{completionPercent:pct,trainerNotes:d.trainerNotes||null},create:{enrollmentId:d.enrollmentId,completionPercent:pct,trainerNotes:d.trainerNotes||null}}))}catch{return NextResponse.json({error:"Could not update progress."},{status:400})}}

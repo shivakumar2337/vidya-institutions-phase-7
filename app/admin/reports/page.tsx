@@ -1,0 +1,1 @@
+import ReportsDashboard from "@/components/ReportsDashboard"; export default function Page(){return <ReportsDashboard/>}

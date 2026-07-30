@@ -1,0 +1,4 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+export async function GET(){return NextResponse.json(await prisma.submission.findMany({include:{assignment:true,enrollment:{include:{student:{include:{user:true}},batch:true}}},orderBy:{submittedAt:"desc"}}))}
+export async function POST(req:Request){try{const d=await req.json();return NextResponse.json(await prisma.submission.upsert({where:{assignmentId_enrollmentId:{assignmentId:d.assignmentId,enrollmentId:d.enrollmentId}},update:{answerText:d.answerText,fileUrl:d.fileUrl||null,status:"SUBMITTED",submittedAt:new Date()},create:{assignmentId:d.assignmentId,enrollmentId:d.enrollmentId,answerText:d.answerText,fileUrl:d.fileUrl||null,status:"SUBMITTED"}}),{status:201})}catch{return NextResponse.json({error:"Could not submit assignment."},{status:400})}}

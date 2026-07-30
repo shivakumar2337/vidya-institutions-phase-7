@@ -1,0 +1,3 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+export async function PATCH(req:Request,{params}:{params:{id:string}}){try{const d=await req.json();return NextResponse.json(await prisma.submission.update({where:{id:params.id},data:{status:"REVIEWED",score:d.score===""?null:Number(d.score),feedback:d.feedback||null}}))}catch{return NextResponse.json({error:"Could not review submission."},{status:400})}}

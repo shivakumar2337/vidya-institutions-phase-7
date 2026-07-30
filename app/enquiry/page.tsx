@@ -1,0 +1,2 @@
+import EnquiryForm from "@/components/EnquiryForm"; import Link from "next/link";
+export default function Page(){return <main className="form-page"><div className="card form-card"><div className="eyebrow">VIDYA INSTITUTIONS</div><h1>Course Enquiry</h1><p>Tell us what you want to learn. Our team can contact you with course and batch information.</p><EnquiryForm/><Link href="/">← Back to website</Link></div></main>}

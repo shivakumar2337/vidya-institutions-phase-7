@@ -1,0 +1,2 @@
+import CrudPage from "@/components/CrudPage";
+export default function Page(){return <CrudPage title="Students" subtitle="Create and view student accounts." endpoint="/api/students" fields={[{name:"name",label:"Full Name",required:true},{name:"email",label:"Email",type:"email",required:true},{name:"phone",label:"Phone"},{name:"password",label:"Temporary Password",type:"password",required:true}]} columns={[{key:"user.name",label:"Name"},{key:"user.email",label:"Email"},{key:"phone",label:"Phone"},{key:"user.createdAt",label:"Created"}]}/>;}

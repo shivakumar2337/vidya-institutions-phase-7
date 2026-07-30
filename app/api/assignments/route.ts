@@ -1,0 +1,4 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+export async function GET(){return NextResponse.json(await prisma.assignment.findMany({include:{batch:{include:{course:true}},_count:{select:{submissions:true}}},orderBy:{createdAt:"desc"}}))}
+export async function POST(req:Request){try{const d=await req.json();return NextResponse.json(await prisma.assignment.create({data:{batchId:d.batchId,title:d.title,description:d.description,dueDate:d.dueDate?new Date(d.dueDate):null}}),{status:201})}catch{return NextResponse.json({error:"Could not create assignment."},{status:400})}}

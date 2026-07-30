@@ -1,0 +1,266 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id @default(cuid())
+  name           String
+  email          String   @unique
+  passwordHash   String
+  role           Role
+  createdAt      DateTime @default(now())
+  studentProfile Student?
+  trainerProfile Trainer?
+}
+
+model Student {
+  id          String       @id @default(cuid())
+  userId      String       @unique
+  phone       String?
+  enrollments Enrollment[]
+  user        User         @relation(fields: [userId], references: [id])
+}
+
+model Trainer {
+  id      String  @id @default(cuid())
+  userId  String  @unique
+  bio     String?
+  batches Batch[]
+  user    User    @relation(fields: [userId], references: [id])
+}
+
+model Course {
+  id            String         @id @default(cuid())
+  title         String
+  slug          String         @unique
+  description   String
+  fee           Decimal        @default(0)
+  isPublished   Boolean        @default(false)
+  batches       Batch[]
+  feeStructures FeeStructure[]
+}
+
+model FeeStructure {
+  id              String   @id @default(cuid())
+  courseId        String
+  name            String
+  registrationFee Decimal  @default(0)
+  tuitionFee      Decimal  @default(0)
+  materialFee     Decimal  @default(0)
+  examFee         Decimal  @default(0)
+  certificateFee  Decimal  @default(0)
+  totalFee        Decimal
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  course          Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([courseId])
+}
+
+model Batch {
+  id          String          @id @default(cuid())
+  name        String
+  courseId    String
+  trainerId   String?
+  startDate   DateTime
+  endDate     DateTime?
+  assignments Assignment[]
+  course      Course          @relation(fields: [courseId], references: [id])
+  trainer     Trainer?        @relation(fields: [trainerId], references: [id])
+  enrollments Enrollment[]
+  materials   StudyMaterial[]
+}
+
+model Enrollment {
+  id          String           @id @default(cuid())
+  studentId   String
+  batchId     String
+  status      EnrollmentStatus @default(ACTIVE)
+  attendances Attendance[]
+  certificate Certificate?
+  batch       Batch            @relation(fields: [batchId], references: [id])
+  student     Student          @relation(fields: [studentId], references: [id])
+  payments    Payment[]
+  progress    Progress?
+  submissions Submission[]
+
+  @@unique([studentId, batchId])
+}
+
+model Enquiry {
+  id        String        @id @default(cuid())
+  name      String
+  phone     String
+  email     String?
+  message   String?
+  status    EnquiryStatus @default(NEW)
+  notes     String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+model Attendance {
+  id           String           @id @default(cuid())
+  enrollmentId String
+  date         DateTime
+  status       AttendanceStatus
+  notes        String?
+  enrollment   Enrollment       @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+
+  @@unique([enrollmentId, date])
+}
+
+model StudyMaterial {
+  id          String   @id @default(cuid())
+  batchId     String
+  title       String
+  description String?
+  fileUrl     String?
+  createdAt   DateTime @default(now())
+  batch       Batch    @relation(fields: [batchId], references: [id], onDelete: Cascade)
+}
+
+model Assignment {
+  id          String       @id @default(cuid())
+  batchId     String
+  title       String
+  description String
+  dueDate     DateTime?
+  createdAt   DateTime     @default(now())
+  batch       Batch        @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  submissions Submission[]
+}
+
+model Submission {
+  id           String           @id @default(cuid())
+  assignmentId String
+  enrollmentId String
+  answerText   String?
+  fileUrl      String?
+  status       SubmissionStatus @default(SUBMITTED)
+  score        Float?
+  feedback     String?
+  submittedAt  DateTime         @default(now())
+  assignment   Assignment       @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  enrollment   Enrollment       @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+
+  @@unique([assignmentId, enrollmentId])
+}
+
+model Progress {
+  id                String     @id @default(cuid())
+  enrollmentId      String     @unique
+  completionPercent Int        @default(0)
+  trainerNotes      String?
+  updatedAt         DateTime   @updatedAt
+  enrollment        Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+}
+
+model Payment {
+  id           String        @id @default(cuid())
+  enrollmentId String
+  amount       Decimal
+  method       PaymentMethod
+  reference    String?
+  paidAt       DateTime      @default(now())
+  notes        String?
+  enrollment   Enrollment    @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+}
+
+model Certificate {
+  id            String            @id @default(cuid())
+  enrollmentId  String            @unique
+  certificateNo String            @unique
+  status        CertificateStatus @default(DRAFT)
+  issuedAt      DateTime?
+  enrollment    Enrollment        @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+}
+
+model Testimonial {
+  id          String   @id @default(cuid())
+  name        String
+  role        String?
+  message     String
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  details   String?
+  createdAt DateTime @default(now())
+}
+
+model UploadedFile {
+  id           String   @id @default(cuid())
+  originalName String
+  storedName   String
+  mimeType     String
+  size         Int
+  url          String
+  uploadedBy   String?
+  createdAt    DateTime @default(now())
+}
+
+enum Role {
+  ADMIN
+  TRAINER
+  STUDENT
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+}
+
+enum SubmissionStatus {
+  NOT_SUBMITTED
+  SUBMITTED
+  REVIEWED
+}
+
+enum PaymentMethod {
+  CASH
+  UPI
+  BANK_TRANSFER
+  CARD
+  OTHER
+}
+
+enum CertificateStatus {
+  DRAFT
+  ISSUED
+  REVOKED
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  CONVERTED
+  CLOSED
+}

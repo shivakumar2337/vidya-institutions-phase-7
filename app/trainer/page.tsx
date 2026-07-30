@@ -1,0 +1,1 @@
+import PortalDashboard from "@/components/PortalDashboard"; export default function Page(){return <PortalDashboard role="trainer"/>}

@@ -1,0 +1,2 @@
+import CrudPage from "@/components/CrudPage";
+export default function Page(){return <CrudPage title="Materials" subtitle="Add study materials and resource links for a batch." endpoint="/api/materials" fields={[{name:"batchId",label:"Batch ID",required:true},{name:"title",label:"Material Title",required:true},{name:"description",label:"Description"},{name:"fileUrl",label:"File / Resource URL"}]} columns={[{key:"title",label:"Title"},{key:"batch.name",label:"Batch"},{key:"batch.course.title",label:"Course"},{key:"fileUrl",label:"Resource"}]}/>;}

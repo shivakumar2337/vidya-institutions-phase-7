@@ -1,0 +1,2 @@
+import CrudPage from "@/components/CrudPage";
+export default function Page(){return <CrudPage title="Trainers" subtitle="Create and view trainer accounts." endpoint="/api/trainers" fields={[{name:"name",label:"Full Name",required:true},{name:"email",label:"Email",type:"email",required:true},{name:"bio",label:"Specialization / Bio"},{name:"password",label:"Temporary Password",type:"password",required:true}]} columns={[{key:"user.name",label:"Name"},{key:"user.email",label:"Email"},{key:"bio",label:"Specialization"}]}/>;}

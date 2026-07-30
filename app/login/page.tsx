@@ -1,0 +1,3 @@
+import Link from "next/link";
+import LoginForm from "@/components/LoginForm";
+export default function Login(){return <main style={{minHeight:"100vh",display:"grid",placeItems:"center",background:"linear-gradient(135deg,#fffaf0,#f7e8bc)"}}><div className="card" style={{width:"min(460px,92%)"}}><div className="eyebrow">VIDYA INSTITUTIONS</div><h2 style={{color:"#5b0006",fontFamily:"Georgia,serif",fontSize:34}}>Secure Portal Login</h2><p style={{color:"#6d6062"}}>Students, trainers and administrators use one secure login. The system redirects each user to the correct portal based on role.</p><LoginForm/><Link href="/" style={{display:"block",textAlign:"center",padding:14}}>← Back to website</Link></div></main>}

@@ -1,0 +1,4 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+export async function GET(){return NextResponse.json(await prisma.enrollment.findMany({include:{student:{include:{user:true}},batch:{include:{course:true}}},orderBy:{id:"desc"}}))}
+export async function POST(req:Request){try{const d=await req.json();return NextResponse.json(await prisma.enrollment.create({data:{studentId:d.studentId,batchId:d.batchId,status:d.status||"ACTIVE"},include:{student:{include:{user:true}},batch:{include:{course:true}}}}),{status:201})}catch{return NextResponse.json({error:"Could not create enrollment. Student may already be enrolled."},{status:400})}}

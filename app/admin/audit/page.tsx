@@ -1,0 +1,1 @@
+import AuditLogs from "@/components/AuditLogs"; export default function Page(){return <AuditLogs/>}
