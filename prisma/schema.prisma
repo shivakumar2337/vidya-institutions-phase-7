@@ -306,41 +306,61 @@ enum EnquiryStatus {
   CONVERTED
   CLOSED
 }
+
 model CompanySetting {
-  id                String   @id @default(cuid())
+  id String @id @default(cuid())
 
-  instituteName     String
-  shortName         String?
+  instituteName String
 
-  logo              String?
-  favicon           String?
+  shortName String?
 
-  email             String?
-  phone             String?
-  whatsapp          String?
-  website           String?
+  logo String?
 
-  address           String?
-  city              String?
-  state             String?
-  country           String?
-  pinCode           String?
+  favicon String?
 
-  instagram         String?
-  facebook          String?
-  youtube           String?
-  linkedin          String?
-  telegram          String?
+  email String?
 
-  admissionPrefix   String   @default("VIDYA")
-  receiptPrefix     String   @default("REC")
-  certificatePrefix String   @default("CERT")
+  phone String?
 
-  academicYear      String   @default("2026-2027")
-  currency          String   @default("INR")
-  timezone          String   @default("Asia/Kolkata")
-  language          String   @default("English")
+  whatsapp String?
 
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
+  website String?
+
+  address String?
+
+  city String?
+
+  state String?
+
+  country String?
+
+  pinCode String?
+
+  instagram String?
+
+  facebook String?
+
+  youtube String?
+
+  linkedin String?
+
+  telegram String?
+
+  admissionPrefix String @default("VIDYA")
+
+  receiptPrefix String @default("REC")
+
+  certificatePrefix String @default("CERT")
+
+  academicYear String @default("2026-2027")
+
+  currency String @default("INR")
+
+  timezone String @default("Asia/Kolkata")
+
+  language String @default("English")
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
 }
