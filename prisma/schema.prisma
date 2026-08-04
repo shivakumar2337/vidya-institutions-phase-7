@@ -8,12 +8,12 @@ datasource db {
 }
 
 model User {
-  id           String   @id @default(cuid())
+  id           String     @id @default(cuid())
   name         String
-  email        String   @unique
+  email        String     @unique
   passwordHash String
   role         Role
-  createdAt    DateTime @default(now())
+  createdAt    DateTime   @default(now())
   student      Student?
   trainer      Trainer?
   roles        UserRole[]
@@ -213,6 +213,47 @@ model UploadedFile {
   createdAt    DateTime @default(now())
 }
 
+model RoleEntity {
+  id          String           @id @default(cuid())
+  name        String           @unique
+  description String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  permissions RolePermission[]
+  users       UserRole[]
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  module      String
+  action      String
+  name        String           @unique
+  description String?
+  createdAt   DateTime         @default(now())
+  roles       RolePermission[]
+}
+
+model UserRole {
+  id         String     @id @default(cuid())
+  userId     String
+  roleId     String
+  assignedAt DateTime   @default(now())
+  role       RoleEntity @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleId])
+}
+
+model RolePermission {
+  id           String     @id @default(cuid())
+  roleId       String
+  permissionId String
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  role         RoleEntity @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+}
+
 enum Role {
   ADMIN
   TRAINER
@@ -265,53 +306,41 @@ enum EnquiryStatus {
   CONVERTED
   CLOSED
 }
+model CompanySetting {
+  id                String   @id @default(cuid())
 
-model RoleEntity {
-  id          String   @id @default(cuid())
-  name        String   @unique
-  description String?
+  instituteName     String
+  shortName         String?
 
-  users       UserRole[]
-  permissions RolePermission[]
+  logo              String?
+  favicon           String?
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-}
+  email             String?
+  phone             String?
+  whatsapp          String?
+  website           String?
 
-model Permission {
-  id          String   @id @default(cuid())
-  module      String
-  action      String
-  name        String   @unique
-  description String?
+  address           String?
+  city              String?
+  state             String?
+  country           String?
+  pinCode           String?
 
-  roles       RolePermission[]
+  instagram         String?
+  facebook          String?
+  youtube           String?
+  linkedin          String?
+  telegram          String?
 
-  createdAt   DateTime @default(now())
-}
+  admissionPrefix   String   @default("VIDYA")
+  receiptPrefix     String   @default("REC")
+  certificatePrefix String   @default("CERT")
 
-model UserRole {
-  id         String @id @default(cuid())
+  academicYear      String   @default("2026-2027")
+  currency          String   @default("INR")
+  timezone          String   @default("Asia/Kolkata")
+  language          String   @default("English")
 
-  userId     String
-  roleId     String
-
-  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
-  role       RoleEntity @relation(fields: [roleId], references: [id], onDelete: Cascade)
-
-  assignedAt DateTime @default(now())
-
-  @@unique([userId, roleId])
-}
-
-model RolePermission {
-  id           String @id @default(cuid())
-
-  roleId       String
-  permissionId String
-
-  role         RoleEntity @relation(fields: [roleId], references: [id], onDelete: Cascade)
-  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
-
-  @@unique([roleId, permissionId])
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 }

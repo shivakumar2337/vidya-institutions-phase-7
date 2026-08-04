@@ -18,7 +18,31 @@ export async function POST(request: Request) {
       }
     });
     return NextResponse.json(course, { status: 201 });
-  } catch {
-    return NextResponse.json({ error: "Could not create course." }, { status: 400 });
+  } catch (err: any) {
+
+  if (
+    err.code === "P2002"
+  ) {
+
+    return NextResponse.json(
+      {
+        error: "Course slug already exists.",
+      },
+      {
+        status: 400,
+      }
+    );
+
   }
+
+  return NextResponse.json(
+    {
+      error: err.message,
+    },
+    {
+      status: 400,
+    }
+  );
+
+}
 }
