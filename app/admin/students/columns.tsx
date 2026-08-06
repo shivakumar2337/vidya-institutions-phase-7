@@ -1,4 +1,5 @@
 import { Column } from "@/components/crud/DataTable";
+import Link from "next/link";
 
 export interface StudentRow {
   id: string;

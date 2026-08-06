@@ -14,13 +14,18 @@ import {
 import StudentTable from "./StudentTable";
 
 interface Student {
-  id: string;
-  phone: string;
 
-  user: {
-    name: string;
-    email: string;
-  };
+    id:string;
+
+    user:{
+        name:string;
+        email:string;
+    };
+
+    contact?:{
+        phone?:string;
+    };
+
 }
 
 export default function StudentsPage() {
@@ -60,7 +65,7 @@ const [deleteOpen, setDeleteOpen] =
     id: student.id,
     name: student.user.name,
     email: student.user.email,
-    phone: student.phone ?? "",
+    phone: student.contact?.phone ?? "-",
   }));
 
   setStudents(rows);

@@ -8,24 +8,31 @@ export class StudentRepository {
   // =========================
 
   async getAll() {
-    return prisma.student.findMany({
-      include: {
-        user: true,
-        enrollments: true,
-      },
-      orderBy: {
-        id: "desc",
-      },
-    });
-  }
+ return prisma.student.findMany({
+  include: {
+    user: true,
+    enrollments: true,
+    contact: true,
+    personal: true,
+  },
+    orderBy: {
+      id: "desc",
+    },
+  });
+}
 
   async getById(id: string) {
     return prisma.student.findUnique({
       where: { id },
-      include: {
-        user: true,
-        enrollments: true,
-      },
+     include: {
+    user: true,
+    enrollments: true,
+    personal: true,
+    contact: true,
+    family: true,
+    medical: true,
+    education: true,
+}
     });
   }
 
@@ -123,15 +130,15 @@ export class StudentRepository {
       },
     });
 
-    return tx.student.update({
-      where: { id },
-      data: {
-        phone: data.phone,
-      },
-      include: {
-        user: true,
-      },
-    });
+   return tx.student.update({
+  where: {
+    id,
+  },
+  data: {},
+  include: {
+    user: true,
+  },
+});
   });
 }
 

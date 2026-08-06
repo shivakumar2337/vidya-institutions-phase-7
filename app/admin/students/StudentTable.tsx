@@ -2,6 +2,7 @@
 
 import { DataTable } from "@/components/crud";
 import { studentColumns, StudentRow } from "./columns";
+import Link from "next/link";
 
 interface Props {
   data: StudentRow[];
@@ -20,22 +21,31 @@ export default function StudentTable({
     return {
       ...column,
       render: (student: StudentRow) => (
-        <div className="flex gap-2">
-          <button
-            onClick={() => onEdit(student)}
-            className="rounded bg-blue-600 px-3 py-1 text-white hover:bg-blue-700"
-          >
-            Edit
-          </button>
+  <div className="flex gap-2">
 
-          <button
-            onClick={() => onDelete(student)}
-            className="rounded bg-red-600 px-3 py-1 text-white hover:bg-red-700"
-          >
-            Delete
-          </button>
-        </div>
-      ),
+    <Link
+      href={`/admin/students/${student.id}`}
+      className="rounded bg-green-600 px-3 py-1 text-white hover:bg-green-700"
+    >
+      View
+    </Link>
+
+    <button
+      onClick={() => onEdit(student)}
+      className="rounded bg-blue-600 px-3 py-1 text-white hover:bg-blue-700"
+    >
+      Edit
+    </button>
+
+    <button
+      onClick={() => onDelete(student)}
+      className="rounded bg-red-600 px-3 py-1 text-white hover:bg-red-700"
+    >
+      Delete
+    </button>
+
+  </div>
+),
     };
   });
 

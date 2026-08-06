@@ -17,22 +17,23 @@ export default function Card({
   return (
     <div
       className={cn(
-        "rounded-lg",
-        "border",
-        "bg-white",
-        "shadow-sm",
-        className
-      )}
+  "rounded-lg",
+   "border border-[#E8D8B5]",
+  "border-gray-200",
+  "bg-white",
+  "shadow-lg",
+  className
+)}
     >
       {title && (
-        <div className="border-b px-6 py-4">
+        <div className="border-b px-8 py-5">
           <h2 className="text-lg font-semibold">
             {title}
           </h2>
         </div>
       )}
 
-      <div className="p-6">
+      <div className="p-8">
         {children}
       </div>
 

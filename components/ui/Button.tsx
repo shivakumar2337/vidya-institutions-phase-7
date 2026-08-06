@@ -24,19 +24,24 @@ export interface ButtonProps
   fullWidth?: boolean;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
+  
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-blue-600 hover:bg-blue-700 text-white",
+    "bg-[#6A0015] hover:bg-[#87001C] text-white",
+
   secondary:
-    "bg-gray-600 hover:bg-gray-700 text-white",
+    "border border-[#6A0015] text-[#6A0015] bg-white hover:bg-[#FFF8E5]",
+
   success:
     "bg-green-600 hover:bg-green-700 text-white",
+
   danger:
     "bg-red-600 hover:bg-red-700 text-white",
+
   warning:
-    "bg-yellow-500 hover:bg-yellow-600 text-white",
+    "bg-[#D4AF37] hover:bg-[#C59A1B] text-white",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -66,10 +71,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         type={type}
+      
         disabled={disabled || loading}
         className={cn(
           "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors duration-200",
-          "focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2",
+          "focus:outline-none focus:ring-2 focus:ring-[#D4AF37] focus:ring-offset-2",
           "disabled:opacity-50 disabled:cursor-not-allowed",
           variantClasses[variant],
           sizeClasses[size],
