@@ -8,23 +8,327 @@ datasource db {
 }
 
 model User {
-  id           String   @id @default(cuid())
+  id           String     @id @default(cuid())
   name         String
-  email        String   @unique
+  email        String     @unique
   passwordHash String
   role         Role
-  createdAt    DateTime @default(now())
+  createdAt    DateTime   @default(now())
   student      Student?
   trainer      Trainer?
   roles        UserRole[]
 }
 
 model Student {
-  id          String       @id @default(cuid())
-  userId      String       @unique
-  phone       String?
+  id          String  @id @default(cuid())
+  userId      String  @unique
+  admissionNo String? @unique
+
+  status StudentStatus @default(ACTIVE)
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime? @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+
   enrollments Enrollment[]
-  user        User         @relation(fields: [userId], references: [id])
+
+  personal StudentPersonal?
+
+  contact StudentContact?
+
+  family StudentFamily?
+
+  medical StudentMedical?
+
+  education StudentEducation?
+
+  documents StudentDocument[]
+
+  notes StudentNote[]
+
+  timeline StudentTimeline[]
+
+  attendance Attendance[]
+}
+
+enum StudentStatus {
+  NEW
+  ACTIVE
+  ON_HOLD
+  COMPLETED
+  DROPPED
+  SUSPENDED
+  ALUMNI
+}
+
+model StudentPersonal {
+  id String @id @default(cuid())
+
+  studentId String @unique
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  photo String?
+
+  firstName String?
+  lastName  String?
+
+  gender String?
+  dob    DateTime?
+
+  bloodGroup  String?
+  nationality String?
+  religion    String?
+  caste       String?
+  category    String?
+
+  motherTongue  String?
+  maritalStatus String?
+
+  aadhaarNo      String?
+  panNo          String?
+  passportNo     String?
+  voterId        String?
+  drivingLicense String?
+
+  identificationMarks String?
+
+  height Float?
+  weight Float?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime?
+}
+
+model StudentContact {
+  id String @id @default(cuid())
+
+  studentId String @unique
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  phone String?
+
+  alternatePhone String?
+
+  whatsapp String?
+
+  email String?
+
+  addressLine1 String?
+
+  addressLine2 String?
+
+  village String?
+
+  city String?
+
+  district String?
+
+  state String?
+
+  country String?
+
+  pinCode String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime? @updatedAt
+}
+
+model StudentFamily {
+  id String @id @default(cuid())
+
+  studentId String @unique
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  fatherName String?
+
+  fatherOccupation String?
+
+  fatherCompany String?
+
+  fatherPhone String?
+
+  fatherEmail String?
+
+  motherName String?
+
+  motherOccupation String?
+
+  motherCompany String?
+
+  motherPhone String?
+
+  motherEmail String?
+
+  guardianName String?
+
+  guardianRelation String?
+
+  guardianPhone String?
+
+  guardianEmail String?
+
+  siblingDetails String?
+
+  familyIncome Decimal?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime? @updatedAt
+}
+
+model StudentMedical {
+  id String @id @default(cuid())
+
+  studentId String @unique
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  bloodGroup String?
+
+  height Decimal?
+
+  weight Decimal?
+
+  allergies String?
+
+  medicalConditions String?
+
+  medications String?
+
+  disabilities String?
+
+  emergencyContact String?
+
+  emergencyPhone String?
+
+  doctorName String?
+
+  doctorPhone String?
+
+  insuranceProvider String?
+
+  insuranceNumber String?
+
+  organDonor Boolean @default(false)
+
+  lastMedicalCheckup DateTime?
+
+  notes String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime? @updatedAt
+}
+
+model StudentEducation {
+  id String @id @default(cuid())
+
+  studentId String @unique
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  highestQualification String?
+
+  tenthSchool     String?
+  tenthBoard      String?
+  tenthYear       String?
+  tenthPercentage Decimal?
+
+  twelfthSchool     String?
+  twelfthBoard      String?
+  twelfthYear       String?
+  twelfthPercentage Decimal?
+
+  diplomaCollege    String?
+  diplomaBranch     String?
+  diplomaYear       String?
+  diplomaPercentage Decimal?
+
+  degreeCollege    String?
+  degreeCourse     String?
+  degreeUniversity String?
+  degreeYear       String?
+  degreePercentage Decimal?
+
+  postGraduationCollege    String?
+  postGraduationCourse     String?
+  postGraduationUniversity String?
+  postGraduationYear       String?
+  postGraduationPercentage Decimal?
+
+  certifications String?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+enum StudentDocumentType {
+  PHOTO
+  AADHAAR
+  PAN
+  PASSPORT
+  TENTH_MEMO
+  INTER_MEMO
+  DEGREE
+  TC
+  RESUME
+  EXPERIENCE
+  OTHER
+}
+
+model StudentDocument {
+  id String @id @default(cuid())
+
+  studentId String
+  student   Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  documentName String
+  documentType String
+
+  category String?
+  fileName String?
+  fileUrl  String?
+  fileSize Int?
+  fileType String?
+
+  expiryDate DateTime?
+  remarks    String?
+
+  isVerified Boolean @default(false)
+
+  uploadedAt DateTime  @default(now())
+  updatedAt  DateTime? @updatedAt
+}
+
+model StudentNote {
+  id String @id @default(cuid())
+
+  studentId String
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  note String
+
+  createdBy String
+
+  createdAt DateTime @default(now())
+}
+
+model StudentTimeline {
+  id          String   @id @default(cuid())
+  studentId   String
+  title       String
+  description String?
+  category    String
+  createdAt   DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
 }
 
 model Trainer {
@@ -103,18 +407,31 @@ model Enquiry {
   status    EnquiryStatus @default(NEW)
   notes     String?
   createdAt DateTime      @default(now())
-  updatedAt DateTime      @updatedAt
+  updatedAt DateTime?     @updatedAt
 }
 
 model Attendance {
-  id           String           @id @default(cuid())
-  enrollmentId String
-  date         DateTime
-  status       AttendanceStatus
-  notes        String?
-  enrollment   Enrollment       @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  id String @id @default(cuid())
 
-  @@unique([enrollmentId, date])
+  enrollmentId String
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+
+  studentId String?
+  student Student? @relation(fields: [studentId], references: [id])
+
+  attendanceDate DateTime
+
+  status AttendanceStatus
+
+  checkIn DateTime?
+  checkOut DateTime?
+
+  remarks String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([enrollmentId, attendanceDate])
 }
 
 model StudyMaterial {
@@ -213,6 +530,47 @@ model UploadedFile {
   createdAt    DateTime @default(now())
 }
 
+model RoleEntity {
+  id          String           @id @default(cuid())
+  name        String           @unique
+  description String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  permissions RolePermission[]
+  users       UserRole[]
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  module      String
+  action      String
+  name        String           @unique
+  description String?
+  createdAt   DateTime         @default(now())
+  roles       RolePermission[]
+}
+
+model UserRole {
+  id         String     @id @default(cuid())
+  userId     String
+  roleId     String
+  assignedAt DateTime   @default(now())
+  role       RoleEntity @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleId])
+}
+
+model RolePermission {
+  id           String     @id @default(cuid())
+  roleId       String
+  permissionId String
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  role         RoleEntity @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+}
+
 enum Role {
   ADMIN
   TRAINER
@@ -236,7 +594,9 @@ enum AttendanceStatus {
   PRESENT
   ABSENT
   LATE
-  EXCUSED
+  LEAVE
+  HOLIDAY
+  HALF_DAY
 }
 
 enum SubmissionStatus {
@@ -266,52 +626,60 @@ enum EnquiryStatus {
   CLOSED
 }
 
-model RoleEntity {
-  id          String   @id @default(cuid())
-  name        String   @unique
-  description String?
+model CompanySetting {
+  id String @id @default(cuid())
 
-  users       UserRole[]
-  permissions RolePermission[]
+  instituteName String
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-}
+  shortName String?
 
-model Permission {
-  id          String   @id @default(cuid())
-  module      String
-  action      String
-  name        String   @unique
-  description String?
+  logo String?
 
-  roles       RolePermission[]
+  favicon String?
 
-  createdAt   DateTime @default(now())
-}
+  email String?
 
-model UserRole {
-  id         String @id @default(cuid())
+  phone String?
 
-  userId     String
-  roleId     String
+  whatsapp String?
 
-  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
-  role       RoleEntity @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  website String?
 
-  assignedAt DateTime @default(now())
+  address String?
 
-  @@unique([userId, roleId])
-}
+  city String?
 
-model RolePermission {
-  id           String @id @default(cuid())
+  state String?
 
-  roleId       String
-  permissionId String
+  country String?
 
-  role         RoleEntity @relation(fields: [roleId], references: [id], onDelete: Cascade)
-  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  pinCode String?
 
-  @@unique([roleId, permissionId])
+  instagram String?
+
+  facebook String?
+
+  youtube String?
+
+  linkedin String?
+
+  telegram String?
+
+  admissionPrefix String @default("VIDYA")
+
+  receiptPrefix String @default("REC")
+
+  certificatePrefix String @default("CERT")
+
+  academicYear String @default("2026-2027")
+
+  currency String @default("INR")
+
+  timezone String @default("Asia/Kolkata")
+
+  language String @default("English")
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime? @updatedAt
 }

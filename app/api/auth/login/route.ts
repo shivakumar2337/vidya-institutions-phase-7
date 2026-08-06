@@ -62,11 +62,21 @@ export async function POST(request: Request) {
 
     return response;
   } catch (error) {
-    console.error(error);
+  console.error("LOGIN ERROR");
+  console.error(error);
 
-    return NextResponse.json(
-      { error: "Unable to login." },
-      { status: 500 }
-    );
+  if (error instanceof Error) {
+    console.error(error.message);
+    console.error(error.stack);
+  }
+
+  return NextResponse.json(
+    {
+      error: "Unable to login.",
+    },
+    {
+      status: 500,
+    }
+  );
   }
 }

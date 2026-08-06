@@ -2,7 +2,8 @@ import { cookies } from "next/headers";
 import { verifyToken, SessionUser } from "@/lib/auth";
 
 export async function currentUser(): Promise<SessionUser | null> {
-  const token = cookies().get("vidya_session")?.value || "";
+  const cookieStore = cookies();
+const token = cookieStore.get("vidya_session")?.value || "";
 
   if (!token) {
     return null;

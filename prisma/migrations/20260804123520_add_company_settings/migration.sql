@@ -1,0 +1,33 @@
+-- CreateTable
+CREATE TABLE "CompanySetting" (
+    "id" TEXT NOT NULL,
+    "instituteName" TEXT NOT NULL,
+    "shortName" TEXT,
+    "logo" TEXT,
+    "favicon" TEXT,
+    "email" TEXT,
+    "phone" TEXT,
+    "whatsapp" TEXT,
+    "website" TEXT,
+    "address" TEXT,
+    "city" TEXT,
+    "state" TEXT,
+    "country" TEXT,
+    "pinCode" TEXT,
+    "instagram" TEXT,
+    "facebook" TEXT,
+    "youtube" TEXT,
+    "linkedin" TEXT,
+    "telegram" TEXT,
+    "admissionPrefix" TEXT NOT NULL DEFAULT 'VIDYA',
+    "receiptPrefix" TEXT NOT NULL DEFAULT 'REC',
+    "certificatePrefix" TEXT NOT NULL DEFAULT 'CERT',
+    "academicYear" TEXT NOT NULL DEFAULT '2026-2027',
+    "currency" TEXT NOT NULL DEFAULT 'INR',
+    "timezone" TEXT NOT NULL DEFAULT 'Asia/Kolkata',
+    "language" TEXT NOT NULL DEFAULT 'English',
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "CompanySetting_pkey" PRIMARY KEY ("id")
+);

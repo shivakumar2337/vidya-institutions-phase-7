@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root{
   --maroon:#5b0006;--maroon2:#7b1018;--gold:#c79219;--gold2:#e4bc58;
   --cream:#fffaf0;--ink:#241719;--muted:#6d6062;--line:#ead8aa;--white:#fff;
